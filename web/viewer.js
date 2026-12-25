@@ -368,6 +368,62 @@ function getViewerConfiguration() {
       cancelButton: document.getElementById("commentManagerCancelButton"),
       saveButton: document.getElementById("commentManagerSaveButton"),
     },
+    aiSidebar: {
+      outerContainer: document.getElementById("outerContainer"),
+      viewerContainer: document.getElementById("viewerContainer"),
+      toggleButton: document.getElementById("aiSidebarToggleButton"),
+      sidebar: document.getElementById("aiSidebar"),
+      resizer: document.getElementById("aiSidebarResizer"),
+      modelBadgeButton: document.getElementById("aiModelBadgeButton"),
+      newChatButton: document.getElementById("aiNewChatButton"),
+      settingsToggleButton: document.getElementById("aiSettingsToggleButton"),
+      closeButton: document.getElementById("aiSidebarCloseButton"),
+      chatPanel: document.getElementById("aiChatPanel"),
+      apiKeyBanner: document.getElementById("aiApiKeyBanner"),
+      openSettingsFromBannerButton: document.getElementById(
+        "aiOpenSettingsFromBannerButton"
+      ),
+      messagesContainer: document.getElementById("aiMessagesContainer"),
+      welcomeState: document.getElementById("aiWelcomeState"),
+      quickSummarizePageButton: document.getElementById("aiQuickSummarizePage"),
+      quickKeyPointsButton: document.getElementById("aiQuickKeyPoints"),
+      messagesList: document.getElementById("aiMessagesList"),
+      selectionQuoteCard: document.getElementById("aiSelectionQuoteCard"),
+      selectionQuoteMeta: document.getElementById("aiSelectionQuoteMeta"),
+      selectionQuoteText: document.getElementById("aiSelectionQuoteText"),
+      selectionQuoteRemoveButton: document.getElementById(
+        "aiSelectionQuoteRemoveButton"
+      ),
+      contextScopeSelect: document.getElementById("aiContextScopeSelect"),
+      currentPageBadge: document.getElementById("aiCurrentPageBadge"),
+      chatInput: document.getElementById("aiChatInput"),
+      sendButton: document.getElementById("aiSendButton"),
+      stopButton: document.getElementById("aiStopButton"),
+      settingsPanel: document.getElementById("aiSettingsPanel"),
+      settingsBackButton: document.getElementById("aiSettingsBackButton"),
+      providerSelect: document.getElementById("aiProviderSelect"),
+      apiKeyInput: document.getElementById("aiApiKeyInput"),
+      apiKeyToggleVisButton: document.getElementById("aiApiKeyToggleVisButton"),
+      modelSelect: document.getElementById("aiModelSelect"),
+      customModelRow: document.getElementById("aiCustomModelRow"),
+      customModelInput: document.getElementById("aiCustomModelInput"),
+      baseUrlInput: document.getElementById("aiBaseUrlInput"),
+      targetLangSelect: document.getElementById("aiTargetLangSelect"),
+      systemPromptInput: document.getElementById("aiSystemPromptInput"),
+      resetSystemPromptButton: document.getElementById(
+        "aiResetSystemPromptButton"
+      ),
+      saveSettingsButton: document.getElementById("aiSaveSettingsButton"),
+      settingsStatus: document.getElementById("aiSettingsStatus"),
+      selectionPopover: document.getElementById("aiSelectionPopover"),
+      selectionTranslateButton: document.getElementById(
+        "aiSelectionTranslateButton"
+      ),
+      selectionExplainButton: document.getElementById(
+        "aiSelectionExplainButton"
+      ),
+      selectionAskButton: document.getElementById("aiSelectionAskButton"),
+    },
   };
 }
 
