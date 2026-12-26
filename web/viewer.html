@@ -687,6 +687,21 @@ See https://github.com/adobe-type-tools/cmap-resources
 
                 <div class="verticalToolbarSeparator hiddenMediumView"></div>
 
+                <button
+                  id="aiSidebarToggleButton"
+                  class="toolbarButton"
+                  type="button"
+                  tabindex="0"
+                  title="AI 사이드바 열기/닫기"
+                  aria-label="AI 사이드바"
+                  aria-expanded="false"
+                  aria-controls="aiSidebar"
+                >
+                  <span>AI</span>
+                </button>
+
+                <div class="verticalToolbarSeparator"></div>
+
                 <div id="secondaryToolbarToggle" class="toolbarButtonWithContainer">
                   <button
                     id="secondaryToolbarToggleButton"
@@ -913,8 +928,148 @@ See https://github.com/adobe-type-tools/cmap-resources
         <div id="viewerContainer" tabindex="0">
           <div id="viewer" class="pdfViewer"></div>
         </div>
+
+        <aside id="aiSidebar" role="complementary" aria-labelledby="aiSidebarTitle" hidden>
+          <div
+            id="aiSidebarResizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-controls="aiSidebar"
+            aria-label="AI 사이드바 너비 조절"
+            tabindex="0"
+          ></div>
+
+          <div id="aiSidebarHeader">
+            <div class="aiHeaderLeft">
+              <span id="aiSidebarTitle">AI 어시스턴트</span>
+              <button id="aiModelBadgeButton" type="button" title="AI 모델 및 시스템 프롬프트 설정">OpenAI · gpt-4o-mini</button>
+            </div>
+            <div class="aiHeaderActions">
+              <button id="aiNewChatButton" class="aiIconBtn" type="button" title="새 대화 시작" aria-label="새 대화 시작">↺</button>
+              <button id="aiSettingsToggleButton" class="aiIconBtn" type="button" title="AI 설정" aria-label="AI 설정" aria-pressed="false">⚙</button>
+              <button id="aiSidebarCloseButton" class="aiIconBtn" type="button" title="AI 사이드바 닫기" aria-label="AI 사이드바 닫기">✕</button>
+            </div>
+          </div>
+
+          <div id="aiChatPanel">
+            <div id="aiApiKeyBanner" hidden>
+              <span>API 키를 설정하면 바로 대화할 수 있습니다.</span>
+              <button id="aiOpenSettingsFromBannerButton" type="button">설정하기</button>
+            </div>
+
+            <div id="aiMessagesContainer">
+              <div id="aiWelcomeState">
+                <p class="aiWelcomeTitle">PDF 문서와 함께 대화해 보세요</p>
+                <p class="aiWelcomeDesc">
+                  현재 페이지나 전체 문서를 바탕으로 질문할 수 있으며, 문서에서 단어나 문장을 드래그하면 즉시 번역·설명 메뉴가 나타납니다.
+                </p>
+                <div class="aiQuickChips">
+                  <button id="aiQuickSummarizePage" type="button">현재 페이지 요약</button>
+                  <button id="aiQuickKeyPoints" type="button">핵심 개념 정리</button>
+                </div>
+              </div>
+              <div id="aiMessagesList" role="log" aria-live="polite"></div>
+            </div>
+
+            <div id="aiComposerArea">
+              <div id="aiSelectionQuoteCard" hidden>
+                <div class="aiQuoteBody">
+                  <span id="aiSelectionQuoteMeta">선택한 텍스트</span>
+                  <div id="aiSelectionQuoteText"></div>
+                </div>
+                <button id="aiSelectionQuoteRemoveButton" type="button" title="선택 텍스트 제거" aria-label="선택 텍스트 제거">✕</button>
+              </div>
+
+              <div id="aiComposerToolbar">
+                <select id="aiContextScopeSelect" aria-label="PDF 참조 범위">
+                  <option value="page" selected>참조: 현재 페이지</option>
+                  <option value="document">참조: 전체 문서</option>
+                  <option value="selection">참조: 선택 텍스트만</option>
+                </select>
+                <span id="aiCurrentPageBadge">p. 1</span>
+              </div>
+
+              <div id="aiComposerInputRow">
+                <textarea id="aiChatInput" rows="1" placeholder="PDF에 대해 질문하세요 (Enter 전송)" aria-label="AI에게 질문 입력"></textarea>
+                <button id="aiSendButton" class="aiPrimarySendBtn" type="button">전송</button>
+                <button id="aiStopButton" class="aiPrimarySendBtn aiStopBtn" type="button" hidden>중단</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="aiSettingsPanel" hidden>
+            <div class="aiSettingsBackRow">
+              <button id="aiSettingsBackButton" type="button">← 채팅으로 돌아가기</button>
+            </div>
+
+            <div class="aiFieldGroup">
+              <label for="aiProviderSelect">AI 프로바이더</label>
+              <select id="aiProviderSelect">
+                <option value="openai">OpenAI</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="anthropic">Anthropic (Claude)</option>
+              </select>
+            </div>
+
+            <div class="aiFieldGroup">
+              <label for="aiApiKeyInput">API 키</label>
+              <div class="aiPasswordRow">
+                <input id="aiApiKeyInput" type="password" placeholder="브라우저 로컬 저장소에만 보관됩니다" autocomplete="off" />
+                <button id="aiApiKeyToggleVisButton" type="button">보기</button>
+              </div>
+              <span class="aiFieldHint">입력한 키는 현재 브라우저(localStorage)에만 저장되며 각 AI 제공사 API로 직접 전송됩니다.</span>
+            </div>
+
+            <div class="aiFieldGroup">
+              <label for="aiModelSelect">모델 선택</label>
+              <select id="aiModelSelect"></select>
+            </div>
+
+            <div id="aiCustomModelRow" class="aiFieldGroup" hidden>
+              <label for="aiCustomModelInput">사용자 지정 모델 ID</label>
+              <input id="aiCustomModelInput" type="text" placeholder="예: gpt-4.1-mini, gemini-2.5-pro" />
+            </div>
+
+            <div id="aiBaseUrlRow" class="aiFieldGroup">
+              <label for="aiBaseUrlInput">API 엔드포인트 (선택)</label>
+              <input id="aiBaseUrlInput" type="url" placeholder="비워두면 기본 공식 API 주소를 사용합니다" />
+            </div>
+
+            <div class="aiFieldGroup">
+              <label for="aiTargetLangSelect">드래그 번역 대상 언어</label>
+              <select id="aiTargetLangSelect">
+                <option value="한국어">한국어</option>
+                <option value="English">English</option>
+                <option value="日本語">日本語</option>
+                <option value="中文">中文</option>
+              </select>
+            </div>
+
+            <div class="aiFieldGroup">
+              <div class="aiLabelRow">
+                <label for="aiSystemPromptInput">시스템 프롬프트</label>
+                <button id="aiResetSystemPromptButton" class="aiTextLinkBtn" type="button">기본값 복원</button>
+              </div>
+              <textarea id="aiSystemPromptInput" rows="6" placeholder="AI 모델의 역할, 답변 언어, 설명 수준 등을 지정하세요."></textarea>
+              <span class="aiFieldHint">연동된 AI 모델이 답변할 때 항상 최우선으로 따르는 기본 지침입니다.</span>
+            </div>
+
+            <div class="aiSettingsSaveRow">
+              <button id="aiSaveSettingsButton" type="button">설정 저장</button>
+              <span id="aiSettingsStatus" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </aside>
       </div>
       <!-- mainContainer -->
+
+      <div id="aiSelectionPopover" role="toolbar" aria-label="선택 텍스트 AI 작업" hidden>
+        <button id="aiSelectionTranslateButton" type="button">번역</button>
+        <span class="aiPopoverDivider" aria-hidden="true"></span>
+        <button id="aiSelectionExplainButton" type="button">설명</button>
+        <span class="aiPopoverDivider" aria-hidden="true"></span>
+        <button id="aiSelectionAskButton" type="button">질문</button>
+      </div>
 
       <div id="dialogContainer">
         <dialog id="passwordDialog">

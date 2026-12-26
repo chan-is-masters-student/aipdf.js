@@ -39,6 +39,7 @@
 @import url(tree.css);
 @import url(views_manager.css);
 @import url(sidebar.css);
+@import url(ai_sidebar.css);
 /* Ignored in GECKOVIEW: end */
 
 :root {

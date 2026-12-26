@@ -97,6 +97,7 @@
   --signatureProperties-rowCheck-icon: url(images/signature-properties-row-check.svg);
   --toolbarButton-menuArrow-icon: url(images/toolbarButton-menuArrow.svg);
   --toolbarButton-viewsManagerToggle-icon: url(images/toolbarButton-viewsManagerToggle.svg);
+  --toolbarButton-aiSidebar-icon: url(images/toolbarButton-aiSidebar.svg);
   --toolbarButton-secondaryToolbarToggle-icon: url(images/toolbarButton-secondaryToolbarToggle.svg);
   --toolbarButton-pageUp-icon: url(images/toolbarButton-pageUp.svg);
   --toolbarButton-pageDown-icon: url(images/toolbarButton-pageDown.svg);
@@ -377,7 +378,7 @@ body {
 
 #viewerContainer:not(.pdfPresentationMode) {
   /* Don't animate the block-start offset below the notification bar. */
-  transition-property: inset-inline-start;
+  transition-property: inset-inline-start, inset-inline-end;
   transition-duration: var(--sidebar-transition-duration);
   transition-timing-function: var(--sidebar-transition-timing-function);
 }
@@ -575,6 +576,10 @@ body {
 #viewsManagerToggleButton::before {
   mask-image: var(--toolbarButton-viewsManagerToggle-icon);
   transform: scaleX(var(--dir-factor));
+}
+
+#aiSidebarToggleButton::before {
+  mask-image: var(--toolbarButton-aiSidebar-icon);
 }
 
 #secondaryToolbarToggleButton::before {

@@ -71,6 +71,7 @@ import {
   NewAltTextManager,
 } from "web-new_alt_text_manager";
 import { LinkTarget, PDFLinkService } from "./pdf_link_service.js";
+import { AISidebar } from "./ai_sidebar.js";
 import { AltTextManager } from "web-alt_text_manager";
 import { AnnotationEditorParams } from "web-annotation_editor_params";
 import { CaretBrowsingMode } from "./caret_browsing.js";
@@ -142,6 +143,8 @@ const PDFViewerApplication = {
   pdfHistory: null,
   /** @type {ViewsManager} */
   viewsManager: null,
+  /** @type {AISidebar|null} */
+  aiSidebar: null,
   /** @type {PDFOutlineViewer} */
   pdfOutlineViewer: null,
   /** @type {PDFAttachmentViewer} */
@@ -981,6 +984,17 @@ const PDFViewerApplication = {
           pdfViewer.currentPageNumber
         );
       };
+    }
+
+    if (appConfig.aiSidebar?.sidebar) {
+      this.aiSidebar = new AISidebar({
+        elements: appConfig.aiSidebar,
+        pdfViewer,
+        eventBus,
+        ltr: l10n.getDirection() === "ltr",
+        globalAbortSignal: abortSignal,
+      });
+      this.aiSidebar.onToggled = this.forceRendering.bind(this);
     }
 
     if (
