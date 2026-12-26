@@ -237,3 +237,8 @@ Talk to us on Matrix:
 File an issue:
 
 + https://github.com/mozilla/pdf.js/issues/new/choose
+
+## Extended Feature
+
+* ai 사이드 채팅 기능을 추가하여, PDF 문서를 읽으면서 궁금한 점이 생겼을 때, 또는 자연스러운 어감으로 번역이 필요할 때
+API로 연결한 LLM에게 도움을 받을 수 있다.
